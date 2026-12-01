@@ -3,7 +3,6 @@ kind: NetworkPolicy
 
 metadata:
   name: allow-backend-to-database
-  namespace: shopsphere-dev
 
 spec:
   podSelector:

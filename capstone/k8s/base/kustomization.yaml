@@ -15,3 +15,7 @@ resources:
   - database-init-configmap.yaml
   - service-accounts.yaml
   - diagnostic-rbac.yaml
+  - backend-hpa.yaml
+  - backend-pdb.yaml
+  - database-networkpolicy.yaml
+  - resource-management.yaml
