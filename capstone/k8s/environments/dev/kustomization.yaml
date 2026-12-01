@@ -8,5 +8,5 @@ resources:
   - ../../base
 
 patches:
-  - path: backend-replicas-patch.yaml
+  - path: backend-hpa-patch.yaml
   - path: ingress-host-patch.yaml
