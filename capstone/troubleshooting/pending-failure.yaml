@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pending-failure
+  namespace: troubleshooting-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.28
+      resources:
+        requests:
+          cpu: "100m"
+          memory: 128Mi
+        limits:
+          cpu: "100m"
+          memory: 256Mi
