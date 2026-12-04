@@ -1,0 +1,35 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: database-backup
+  namespace: batch-lab
+spec:
+  # Execute every minute
+  schedule: "*/1 * * * *"
+
+  timeZone: "Etc/UTC"
+
+  # Prevent overlapping Jobs
+  concurrencyPolicy: Forbid
+
+  # Retain completed Job history
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          containers:
+            - name: backup
+              image: busybox:1.36
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  echo "Starting database backup"
+                  date
+                  sleep 10
+                  echo "Backup completed successfully"
+          restartPolicy: Never

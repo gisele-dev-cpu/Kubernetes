@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: failed-backup
+  namespace: batch-lab
+spec:
+  # Allow two retries before marking the Job failed
+  backoffLimit: 2
+
+  template:
+    spec:
+      containers:
+        - name: backup
+          image: busybox:1.36
+          command:
+            - /bin/sh
+            - -c
+            - |
+              echo "Starting database backup"
+              echo "ERROR: Database authentication failed"
+              exit 1
+
+      restartPolicy: Never

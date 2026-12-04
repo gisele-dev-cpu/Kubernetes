@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: init-demo
+  namespace: batch-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: init-demo
+  template:
+    metadata:
+      labels:
+        app: init-demo
+    spec:
+      # Runs before the main application
+      initContainers:
+        - name: check-dependency
+          image: busybox:1.36
+          command:
+            - /bin/sh
+            - -c
+            - |
+              until wget -T 3 -qO /dev/null http://dependency-service; do
+                echo "Waiting for dependency service"
+                sleep 5
+              done
+              echo "Dependency is available"
+
+      # Starts after initialization succeeds
+      containers:
+        - name: nginx
+          image: nginx:1.28
+          ports:
+            - containerPort: 80
