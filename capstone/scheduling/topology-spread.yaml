@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: topology-spread-demo
+  namespace: scheduling-lab
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: spread-demo
+  template:
+    metadata:
+      labels:
+        app: spread-demo
+    spec:
+      topologySpreadConstraints:
+        # Maximum permitted imbalance
+        - maxSkew: 1
+
+          # Require at least two domains for normal balancing
+          minDomains: 2
+
+          # Distribute across nodes
+          topologyKey: kubernetes.io/hostname
+
+          # Enforce the constraint
+          whenUnsatisfiable: DoNotSchedule
+
+          labelSelector:
+            matchLabels:
+              app: spread-demo
+
+      containers:
+        - name: nginx
+          image: nginx:1.28
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
