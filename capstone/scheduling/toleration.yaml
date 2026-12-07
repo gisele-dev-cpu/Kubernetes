@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: toleration-demo
+  namespace: scheduling-lab
+spec:
+  # Allow scheduling on nodes with this taint
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: security
+      effect: NoSchedule
+
+  containers:
+    - name: nginx
+      image: nginx:1.28
+      resources:
+        requests:
+          cpu: 50m
+          memory: 32Mi
+        limits:
+          cpu: 100m
+          memory: 64Mi

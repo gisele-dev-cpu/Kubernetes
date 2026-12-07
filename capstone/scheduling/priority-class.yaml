@@ -1,0 +1,16 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: lab-high-priority
+value: 10000
+globalDefault: false
+preemptionPolicy: Never
+description: "High-priority lab workloads."
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: lab-low-priority
+value: 100
+globalDefault: false
+description: "Noncritical lab workloads."
